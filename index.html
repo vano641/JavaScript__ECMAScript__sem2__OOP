@@ -7,30 +7,34 @@
     
 </head>
 <body>
-    <!-- Задание 3 (call, apply 20 минут)
-1. Создайте объект calculator с методами add(), subtract() и multiply(),
-которые выполняют соответствующие математические операции над
-двумя числами. Используйте методы call и apply для вызова этих
-методов с передачей аргументов.
-console.log(calculator.add.call(null, 5, 3)); // Вывод: 8
-console.log(calculator.subtract.apply(null, [5, 3])); // Вывод: 2 -->
+    <!-- Задание 4 (Объекты через class 25 минут)
+1. Создайте класс Person, который имеет свойства name и age, а также
+метод introduce(), который выводит сообщение с представлением
+имени и возраста персоны.
+const person = new Person("John", 25);
+person.introduce(); // Вывод: My name is John and I'm 25 years old. -->
 <script>
-    const calculator = {
-        add(a, b) {
-            return a + b;
-        },
+    class Person {
 
-        subtract(a, b) {
-            return a - b;
-        },
+        constructor(name, age) {
+            this.name = name,
+            this.age = age;
+        }
 
-        multiply(a, b) {
-            return a * b;
-        },
+        introduce() {
+            console.log(` My name is ${this.name}. I'm ${this.age} years old`);
+        }
     }
 
-    console.log(calculator.add.call(null, 5, 20)); // Вывод: 8
-    console.log(calculator.subtract.apply(null, [5, 30])); // Вывод: 2 
+    const Person = {
+        name: '',
+        age: 0,
+        gender: '',
+
+        introduce() {
+            console.log(` My name is ${this.name}. I'm ${this.age} years old and I identify as ${this.gender}`);
+        },
+    }
 
 </script>
 </body>
