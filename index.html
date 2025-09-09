@@ -7,35 +7,30 @@
     
 </head>
 <body>
-    <!-- Задание 2
-1. Создайте объект Animal со свойством name и методом eat(), который
-выводит сообщение о том, что животное ест. 
-2. Создайте объект Dog со свойством name и методом bark(), который выводит сообщение о
-том, что собака лает. 
-3. Используйте одалживание метода eat() из объекта Animal для объекта Dog, чтобы вывести сообщение о том, что собака ест.
-// Одалживание метода eat() из объекта Animal к объекту Dog
-        Dog.eat = Animal.eat;
-        Dog.eat(); // Вывод: Rex is eating. -->
+    <!-- Задание 3 (call, apply 20 минут)
+1. Создайте объект calculator с методами add(), subtract() и multiply(),
+которые выполняют соответствующие математические операции над
+двумя числами. Используйте методы call и apply для вызова этих
+методов с передачей аргументов.
+console.log(calculator.add.call(null, 5, 3)); // Вывод: 8
+console.log(calculator.subtract.apply(null, [5, 3])); // Вывод: 2 -->
 <script>
-    const Animal = {
-        name: '',
-
-        eat() {
-            console.log(`Животное ${this.name} ест`);
+    const calculator = {
+        add(a, b) {
+            return a + b;
         },
-    };
 
-    const Dog = {
-        name: 'Rex',
-
-        bark() {
-            console.log(`Собака ${this.name} гавкает`);
+        subtract(a, b) {
+            return a - b;
         },
-    };
 
-    Dog.eat = Animal.eat;
-    Dog.eat();
+        multiply(a, b) {
+            return a * b;
+        },
+    }
 
+    console.log(calculator.add.call(null, 5, 20)); // Вывод: 8
+    console.log(calculator.subtract.apply(null, [5, 30])); // Вывод: 2 
 
 </script>
 </body>
